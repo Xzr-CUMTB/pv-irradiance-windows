@@ -1,0 +1,114 @@
+{
+  "main_metric": {
+    "threshold_w_m2": 600,
+    "duration_min": 15,
+    "solar_elevation_gt_deg_at_hour_midpoint": 5,
+    "minimum_complete_observations_per_hour": 60,
+    "allowed_movable_start": "all integer minutes with entire task inside its original UTC hour",
+    "paired_window_gap_min": 15,
+    "paired_window_start_stride_min": 15
+  },
+  "sensitivity": {
+    "durations_min": [
+      5,
+      10,
+      15,
+      30,
+      60
+    ],
+    "thresholds_w_m2": [
+      550,
+      600,
+      650
+    ],
+    "fixed_plane_scenarios": [
+      [
+        30,
+        180
+      ],
+      [
+        20,
+        180
+      ],
+      [
+        40,
+        180
+      ],
+      [
+        30,
+        150
+      ],
+      [
+        30,
+        210
+      ]
+    ],
+    "albedo": 0.2,
+    "noaa_interval_anchor_main": "archive minute stamp as interval start, verify archive documentation",
+    "product_time_anchor": "Open-Meteo ERA5 previous-hour mean; label at interval start",
+    "latitude_longitude_nearest_model_grid": true,
+    "bridge_product": "ERA5 via Open-Meteo archive",
+    "cross_hour_movable_label": "allow start during original hour and later minutes in next hour, requiring all touched hours available",
+    "minute_minimum_label": "GHI only when archived minimum; never reconstruct measured POA minima using component minima",
+    "no_gap_filling": true
+  },
+  "new_roles": [
+    {
+      "id": "NOAA_SURFRAD_DRA",
+      "role": "external_mechanism_p07",
+      "dataset": "NOAA SURFRAD",
+      "station_code": "dra",
+      "year": 2022,
+      "months": [
+        1,
+        4,
+        7,
+        10
+      ],
+      "days_inclusive": [
+        8,
+        21
+      ],
+      "tz": "America/Los_Angeles",
+      "scope": "desert Southwest"
+    },
+    {
+      "id": "NOAA_SURFRAD_PSU",
+      "role": "external_mechanism_p07",
+      "dataset": "NOAA SURFRAD",
+      "station_code": "psu",
+      "year": 2022,
+      "months": [
+        1,
+        4,
+        7,
+        10
+      ],
+      "days_inclusive": [
+        8,
+        21
+      ],
+      "tz": "America/New_York",
+      "scope": "humid northeastern US"
+    },
+    {
+      "id": "NREL_PVDAQ_4",
+      "role": "external_measured_poa_bridge_p07",
+      "dataset": "PVDAQ OEDI",
+      "station_code": "4",
+      "year": 2021,
+      "months": [
+        1,
+        4,
+        7,
+        10
+      ],
+      "days_inclusive": [
+        8,
+        21
+      ],
+      "tz": "America/Denver",
+      "scope": "measured array-plane field validation, only with valid instrumentation metadata"
+    }
+  ]
+}

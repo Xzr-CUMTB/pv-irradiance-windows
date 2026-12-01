@@ -1,0 +1,10 @@
+{
+  "sources": {
+    "BSRN_XIANGHE_044": {
+      "canonical_sha256": "70861848eb8340b5896bcdf26022b15d87d629831a50ca23a9ae4d4f404d3cbe"
+    },
+    "BSRN_TATENO_016": {
+      "canonical_sha256": "a7c99d98e83be4e9e154dd35485ec37b0ad07c13afdb9de5473b821203a52704"
+    }
+  }
+}

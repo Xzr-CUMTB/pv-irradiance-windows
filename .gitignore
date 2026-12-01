@@ -1,0 +1,12 @@
+# Provider inputs and generated experiment outputs
+/P06/raw/
+/P06/radiation/*.parquet
+/P06/radiation/*quality.csv
+/P06/radiation/radiation_native_coverage.csv
+/P06/radiation/native_summary*.json
+/P07/A_radiation/raw/
+/outputs/
+.venv/
+__pycache__/
+*.py[cod]
+*.part

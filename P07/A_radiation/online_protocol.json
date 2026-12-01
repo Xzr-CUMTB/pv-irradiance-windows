@@ -1,0 +1,90 @@
+{
+  "role": "chronological development and external irradiance replay",
+  "primary_target": {
+    "signal": "measured GHI",
+    "threshold_w_m2": 600,
+    "duration_minutes": 15,
+    "gap_for_joint_minutes": 15
+  },
+  "sensitivity_durations_minutes": [
+    5,
+    10,
+    15,
+    30,
+    60
+  ],
+  "source_clock": "one minute averages labelled at interval start; visibility is end plus declared latency",
+  "forecast_no_early_action": "selection at t uses only data through interval end <= t - delay; deterministic astronomical/local clock only",
+  "train": "Registered Xianghe training months in 2005–2009; one candidate every five minutes",
+  "calibration": "Xianghe 2011–2012 registered months only, same features; minute-by-minute",
+  "historical_development_evaluation": [
+    "Xianghe 2013–2014 assigned P06 months",
+    "Tateno P06 external mechanism only"
+  ],
+  "new_sites": "Desert Rock and Penn State use their registered 2022 dates with the Xianghe calibration thresholds.",
+  "evaluation_clock_minutes": 1,
+  "history_minutes": 60,
+  "max_missing_historical_minutes": 6,
+  "action_clock": {
+    "max_wait_minutes": 30,
+    "latest_finish_minutes_from_hour_start": 60,
+    "attempts_per_job": 1
+  },
+  "primary_sensor_lag_minutes": 0,
+  "lag_sensitivity_minutes": [
+    2,
+    5
+  ],
+  "models": [
+    "scheduled",
+    "latest_threshold",
+    "history_min_persistence",
+    "logistic",
+    "lightgbm",
+    "flat_gru",
+    "survival_gru",
+    "frozen_p06_hierarchical_15min_scope"
+  ],
+  "deep_learning_budget": {
+    "seed": 271201,
+    "epochs": 6,
+    "architecture_trials": 1,
+    "comparison": "same GRU encoder and targets; no additional architecture after evaluation"
+  },
+  "calibration_protocol": {
+    "temperature_grid": [
+      0.65,
+      0.8,
+      1,
+      1.25,
+      1.55,
+      2
+    ],
+    "risk_targets": [
+      0.05,
+      0.1,
+      0.2
+    ],
+    "probability_grid": [
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.85,
+      0.9,
+      0.925,
+      0.95,
+      0.97,
+      0.99,
+      0.995
+    ],
+    "minimum_starts_per_calibration_risk": 30
+  },
+  "metrics": "candidate Brier, log loss, precision–recall, reliability, complete chronological jobs, realized mistakes and failures, captured oracle opportunities, wait and verification, independent supports and day blocks",
+  "missing_data": "unknown realized execution excluded from complete-hour principal cohort and reported in source coverage; missing histories cause verify or unavailable; no imputation of future truths",
+  "field_promotion": "minute GHI forecast cannot substitute for measured plane-of-array and job authorization",
+  "candidate_hours_local_civil_time": [
+    9,
+    15
+  ]
+}

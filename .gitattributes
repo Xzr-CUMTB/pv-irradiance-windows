@@ -1,0 +1,2 @@
+# Preserve the frozen configuration and native model bytes on checkout.
+* -text

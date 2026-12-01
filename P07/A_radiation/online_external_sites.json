@@ -1,0 +1,4 @@
+[
+  {"evaluation_name":"Desert_Rock","support_id":"NOAA_SURFRAD_DRA","path":"outputs/P07/A/new_minutes.parquet","geometry":["America/Los_Angeles",36.62373,-116.01947]},
+  {"evaluation_name":"Penn_State","support_id":"NOAA_SURFRAD_PSU","path":"outputs/P07/A/new_minutes.parquet","geometry":["America/New_York",40.72,-77.93]}
+]
